@@ -4,6 +4,9 @@
     "screensaver": 600,
     "lock": 900
   },
+  "dock": {
+    "visibility": "off"
+  },
   "bar": {
     "position": "top",
     "transparent": false,

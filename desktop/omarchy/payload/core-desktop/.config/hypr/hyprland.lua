@@ -19,8 +19,6 @@ o.window("^chrome-web\\.whatsapp\\.com__.*$", { workspace = "4 silent" })
 o.window("^(vesktop|Vesktop)$", { workspace = "4 silent" })
 o.window("^steam$", { workspace = "5 silent" })
 o.window("^chromium$", { workspace = "6 silent" })
--- Omarchy floats every Steam window; tile the main one, keep dialogs floating.
-o.window({ class = "steam", title = "Steam" }, { float = false })
 -- Big Picture opens as an oversized float (e.g. 2560x1600 on a 1080p panel).
 o.window({ class = "^steam$", title = "^Steam Big Picture Mode$" }, { fullscreen = true })
 -- Same share of the screen as 2200x1100 on the 3440x1440 ultrawide.
