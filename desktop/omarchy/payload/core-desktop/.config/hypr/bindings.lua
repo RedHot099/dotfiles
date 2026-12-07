@@ -52,7 +52,10 @@ add("SUPER + PERIOD", "Snooze Google Calendar notification", snooze)
 add("SUPER + mouse:274", "Snooze Google Calendar notification", snooze)
 
 -- Omarchy's agents panel lives in a bar widget this bar replaces with kuba.agents.
+-- The ThinkPad keyboard drops X while left Super and left Ctrl are held, so
+-- SUPER + SHIFT + X opens the panel too.
 replace("SUPER + CTRL + X", "Agents", "Agents", { panel = "kuba.agents" })
+replace("SUPER + SHIFT + X", "X", "Agents", { panel = "kuba.agents" })
 
 -- SUPER + CTRL + 1..9 open the Nth bar panel. Omarchy counts panels in the
 -- right section, but the vertical layout of the bar-orientation plugin keeps
