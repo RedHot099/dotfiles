@@ -20,6 +20,11 @@ from .packages import installed_versions, transaction_from_action
 from .files import FileBoundaryError, HomeFiles
 from .platform import PlatformFacts
 from .session import session_environment
+from .state import STATE_ROOT
+
+# hypr/binding-registry.lua lists here the keys whose Omarchy default no
+# longer matches what hypr/bindings.lua expects.
+BINDING_CONFLICTS = f"{STATE_ROOT}/hyprland-binding-conflicts"
 
 
 @dataclass(frozen=True)
@@ -107,12 +112,13 @@ def audit_action(item: PlannedAction, home: HomeFiles, isolated: bool) -> AuditF
         if session is None:
             return AuditFinding("WARN", kind, item.feature, "no running Hyprland session to check")
         errors = capture(("/usr/bin/hyprctl", "configerrors"), environment=session).strip()
-        return AuditFinding(
-            "FAIL" if errors else "PASS",
-            kind,
-            item.feature,
-            f"Hyprland configuration errors: {errors}" if errors else "Hyprland reports no configuration errors",
-        )
+        if errors:
+            return AuditFinding("FAIL", kind, item.feature, f"Hyprland configuration errors: {errors}")
+        conflicts = (home.read_text(BINDING_CONFLICTS) or "").strip()
+        if conflicts:
+            listed = "; ".join(conflicts.splitlines())
+            return AuditFinding("WARN", kind, item.feature, f"Hyprland bindings differ from Omarchy's defaults: {listed}")
+        return AuditFinding("PASS", kind, item.feature, "Hyprland reports no configuration errors")
     environment = command_environment(str(home.path))
     if item.kind is ActionKind.USER_UNIT and not all(
         run_probe(tuple(strings(probe["command"])), optional_string(probe.get("contains")), environment)

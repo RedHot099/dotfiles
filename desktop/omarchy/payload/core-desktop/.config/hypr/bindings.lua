@@ -1,3 +1,10 @@
+-- Our bindings on top of Omarchy's. add() takes a key Omarchy leaves free;
+-- replace() names the Omarchy default it replaces. Ours wins either way, and
+-- binding-registry.lua reports a key whose Omarchy default no longer matches.
+-- Leave every other key to Omarchy.
+local bindings = require("hypr.binding-registry")
+local add, replace = bindings.add, bindings.replace
+
 local home = os.getenv("HOME")
 local workspaces = require("hypr.workspaces")
 
@@ -8,59 +15,65 @@ local function open_session_app(workspace, command)
   end
 end
 
-local bindings = {
-  { "SUPER + B", "Browser", open_session_app("1", home .. "/.local/bin/start-session-chrome") },
-  { "SUPER + SHIFT + RETURN", "Browser", open_session_app("1", home .. "/.local/bin/start-session-chrome") },
-  { "SUPER + SHIFT + B", "Chromium", open_session_app("6", home .. "/.local/bin/start-session-chromium") },
-  { "SUPER + ALT + B", "Browser (private)", "omarchy-launch-browser --private" },
-  { "SUPER + N", "VS Code", open_session_app(workspaces.code, home .. "/.local/bin/start-session-code") },
-  { "SUPER + SHIFT + N", "T3 Code", open_session_app("2", home .. "/.local/bin/start-session-t3") },
-  { "SUPER + ALT + N", "Neovim", "omarchy-launch-tui nvim" },
-  { "SUPER + SHIFT + O", "Obsidian", "omarchy-launch-or-focus ^obsidian$ \"uwsm-app -- obsidian -disable-gpu --enable-wayland-ime\"" },
-  { "SUPER + SHIFT + S", "Screenshot", "omarchy capture screenshot" },
-  { "SUPER + M", "Mute microphone", "omarchy-audio-input-mute" },
-  { "SUPER + ALT + A", "Agent", "omarchy agent --pick" },
-  { "SUPER + SHIFT + CTRL + A", "Switch audio output", "omarchy-audio-output-switch" },
-  { "SUPER + A", "Claude", "omarchy-launch-or-focus com.anthropic.Claude \"uwsm-app -- claude-desktop\"" },
-  { "SUPER + SHIFT + A", "ChatGPT", "omarchy-launch-or-focus ^chatgpt$ \"uwsm-app -- chatgpt\"" },
-  { "SUPER + SHIFT + C", "Calendar", "omarchy-launch-webapp \"https://calendar.google.com\"" },
-  { "SUPER + E", "Email", "omarchy-launch-webapp \"https://mail.google.com\"" },
-  { "SUPER + Y", "YouTube", open_session_app(workspaces.youtube, home .. "/.local/bin/start-session-youtube") },
-  { "SUPER + SHIFT + Y", "YouTube", open_session_app(workspaces.youtube, home .. "/.local/bin/start-session-youtube") },
-  { "SUPER + ALT + T", "Twitch Following Live", "omarchy-launch-webapp \"https://pl.twitch.tv/directory/following/live\"" },
-  { "SUPER + SHIFT + ALT + G", "WhatsApp", open_session_app("4", "omarchy-launch-or-focus-webapp WhatsApp \"https://web.whatsapp.com/\"") },
-  { "SUPER + SHIFT + CTRL + G", "WhatsApp", open_session_app("4", "omarchy-launch-or-focus-webapp WhatsApp \"https://web.whatsapp.com/\"") },
-  { "SUPER + SHIFT + G", "Caprine", open_session_app("4", home .. "/.local/bin/start-session-caprine") },
-  { "SUPER + O", "Pop window out", "omarchy-hyprland-window-pop 2200 1100" },
-  { "SUPER + PERIOD", "Snooze Google Calendar notification", "omarchy-shell notifications snoozeGoogleCalendar" },
-}
+local chrome = open_session_app("1", home .. "/.local/bin/start-session-chrome")
+local youtube = open_session_app(workspaces.youtube, home .. "/.local/bin/start-session-youtube")
+local whatsapp = open_session_app("4", "omarchy-launch-or-focus-webapp WhatsApp \"https://web.whatsapp.com/\"")
+local snooze = "omarchy-shell notifications snoozeGoogleCalendar"
 
-for _, binding in ipairs(bindings) do
-  hl.unbind(binding[1])
-  o.bind(binding[1], binding[2], binding[3])
-end
+-- Applications.
+add("SUPER + B", "Browser", chrome)
+replace("SUPER + SHIFT + RETURN", "Browser", "Browser", chrome)
+replace("SUPER + SHIFT + B", "Browser", "Chromium", open_session_app("6", home .. "/.local/bin/start-session-chromium"))
+add("SUPER + ALT + B", "Browser (private)", "omarchy-launch-browser --private")
+add("SUPER + N", "VS Code", open_session_app(workspaces.code, home .. "/.local/bin/start-session-code"))
+replace("SUPER + SHIFT + N", "Editor", "T3 Code", open_session_app("2", home .. "/.local/bin/start-session-t3"))
+add("SUPER + ALT + N", "Neovim", "omarchy-launch-tui nvim")
+replace("SUPER + SHIFT + O", "Obsidian", "Obsidian", "omarchy-launch-or-focus ^obsidian$ \"uwsm-app -- obsidian -disable-gpu --enable-wayland-ime\"")
+replace("SUPER + A", "Select all", "Claude", "omarchy-launch-or-focus com.anthropic.Claude \"uwsm-app -- claude-desktop\"")
+replace("SUPER + SHIFT + A", "ChatGPT", "ChatGPT", "omarchy-launch-or-focus ^chatgpt$ \"uwsm-app -- chatgpt\"")
+add("SUPER + ALT + A", "Agent", "omarchy agent --pick")
+replace("SUPER + SHIFT + G", "Signal", "Caprine", open_session_app("4", home .. "/.local/bin/start-session-caprine"))
+replace("SUPER + SHIFT + ALT + G", "WhatsApp", "WhatsApp", whatsapp)
+replace("SUPER + SHIFT + CTRL + G", "Google Messages", "WhatsApp", whatsapp)
+
+-- Web apps.
+replace("SUPER + SHIFT + C", "Calendar", "Calendar", "omarchy-launch-webapp \"https://calendar.google.com\"")
+add("SUPER + E", "Email", "omarchy-launch-webapp \"https://mail.google.com\"")
+add("SUPER + Y", "YouTube", youtube)
+replace("SUPER + SHIFT + Y", "YouTube", "YouTube", youtube)
+add("SUPER + ALT + T", "Twitch Following Live", "omarchy-launch-webapp \"https://pl.twitch.tv/directory/following/live\"")
+
+-- Desktop.
+replace("SUPER + SHIFT + S", "Google Maps", "Screenshot", "omarchy capture screenshot")
+replace("SUPER + M", "Minimize window to the dock", "Mute microphone", "omarchy-audio-input-mute")
+replace("SUPER + SHIFT + CTRL + A", "Agent", "Switch audio output", "omarchy-audio-output-switch")
+replace("SUPER + O", "Pop window out (float & pin)", "Pop window out", "omarchy-hyprland-window-pop 2200 1100")
+add("SUPER + PERIOD", "Snooze Google Calendar notification", snooze)
+add("SUPER + mouse:274", "Snooze Google Calendar notification", snooze)
 
 -- Omarchy's agents panel lives in a bar widget this bar replaces with kuba.agents.
-o.rebind("SUPER + CTRL + X", "Agents", { panel = "kuba.agents" })
-
-hl.unbind("SUPER + mouse:274")
-o.bind("SUPER + mouse:274", "Snooze Google Calendar notification", "omarchy-shell notifications snoozeGoogleCalendar")
+replace("SUPER + CTRL + X", "Agents", "Agents", { panel = "kuba.agents" })
 
 -- SUPER + CTRL + 1..9 open the Nth bar panel. Omarchy counts panels in the
 -- right section, but the vertical layout of the bar-orientation plugin keeps
 -- them in the left (top) section, so count in whichever section holds them.
 local panel_section = [[$(jq -r 'if ((.bar.position // "top") | IN("left","right")) then "left" else "right" end' "$HOME/.config/omarchy/shell.json")]]
 for panel = 1, 9 do
-  local keys = "SUPER + CTRL + code:" .. tostring(panel + 9)
-  hl.unbind(keys)
-  o.bind(keys, "Bar panel " .. panel, "omarchy-shell -q shell togglePanelAt " .. panel_section .. " " .. tostring(panel))
+  replace(
+    "SUPER + CTRL + code:" .. tostring(panel + 9),
+    "Bar panel " .. panel,
+    "Bar panel " .. panel,
+    "omarchy-shell -q shell togglePanelAt " .. panel_section .. " " .. tostring(panel)
+  )
 end
 
 -- On a vertical bar the bottom section is `right`. Dragging the workspace
 -- numbers into the center empties it, and an empty section has no drop
 -- target, so they cannot be dragged back.
-o.bind(
+add(
   "SUPER + ALT + W",
   "Workspace numbers to the bottom",
   [[pos=$(jq -r '.bar.position // "top"' "$HOME/.config/omarchy/shell.json"); case "$pos" in left|right) omarchy bar move omarchy.workspaces --section right ;; esac]]
 )
+
+bindings.report()

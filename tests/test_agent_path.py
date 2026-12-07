@@ -183,6 +183,27 @@ class FirewallTests(unittest.TestCase):
             self.assertEqual(audit.audit_action(item, home, False).status, "WARN")
 
 
+class HyprlandAuditTests(unittest.TestCase):
+    def test_binding_conflicts_warn(self):
+        from bootstrap import audit
+        from bootstrap.domain import ActionKind
+        from bootstrap.planner import action
+
+        item = action(ActionKind.HYPRLAND_RELOAD, "core-desktop", {})
+        with tempfile.TemporaryDirectory() as directory, mock.patch(
+            "bootstrap.audit.session_environment", return_value={"HYPRLAND_INSTANCE_SIGNATURE": "test"}
+        ), mock.patch("bootstrap.audit.capture", return_value=""):
+            conflicts = Path(directory) / audit.BINDING_CONFLICTS
+            with cli.HomeFiles(Path(directory)) as home:
+                self.assertEqual(audit.audit_action(item, home, False).status, "PASS")
+            conflicts.parent.mkdir(parents=True)
+            conflicts.write_text('SUPER + E: Omarchy now binds it to "Files"; ours (Email) wins\n')
+            with cli.HomeFiles(Path(directory)) as home:
+                result = audit.audit_action(item, home, False)
+        self.assertEqual(result.status, "WARN")
+        self.assertIn("SUPER + E", result.message)
+
+
 class InterruptionTests(AgentPathCase):
     def test_interrupted_apply_remembers_created_files_for_restore(self):
         plan = self.desktop_plan()

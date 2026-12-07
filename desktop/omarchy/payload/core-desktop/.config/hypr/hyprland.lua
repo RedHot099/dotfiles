@@ -1,5 +1,9 @@
 dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/bootstrap.lua")
-require("default.hypr.omarchy")
+-- Note what Omarchy's defaults bind, so bindings.lua can tell when an update
+-- changes a key it uses.
+require("hypr.binding-registry").record(function()
+  require("default.hypr.omarchy")
+end)
 require("hypr.monitors")
 require("hypr.input")
 require("hypr.bindings")
