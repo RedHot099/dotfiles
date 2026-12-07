@@ -12,7 +12,6 @@ end
 
 local bindings = {
   { "SUPER + RETURN", "Terminal", "uwsm-app -- xdg-terminal-exec --dir=\"$(omarchy-cmd-terminal-cwd)\"" },
-  { "SUPER + SHIFT + F", "File manager", "uwsm-app -- nautilus --new-window" },
   { "SUPER + B", "Browser", open_session_app("1", home .. "/.local/bin/start-session-chrome") },
   { "SUPER + SHIFT + RETURN", "Browser", open_session_app("1", home .. "/.local/bin/start-session-chrome") },
   { "SUPER + SHIFT + B", "Chromium", open_session_app("6", home .. "/.local/bin/start-session-chromium") },

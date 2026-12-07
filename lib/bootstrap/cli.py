@@ -369,16 +369,16 @@ def detect_monitor_content(environment: dict[str, str] | None = None) -> str | N
         entries.append((name, f"{int(width)}x{int(height)}@{float(refresh):.2f}", f"{int(x)}x{int(y)}", float(scale)))
     if not entries:
         return None
-    # `omarchy hyprland monitor scaling` persists a new scale only by rewriting
-    # these locals, so a single monitor reads its scale from them.
-    single = len(entries) == 1
-    lines = ["local omarchy_gdk_scale = 2"]
-    if single:
-        lines.append(f"local omarchy_monitor_scale = {entries[0][3]:g}")
-    lines += ["", 'hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))']
+    # Omarchy 4.6 keeps its monitor defaults and GDK_SCALE in
+    # default/hypr/monitors.lua and saves the monitor panel's choices in
+    # ~/.local/state/omarchy/monitors/settings, which load after this file and
+    # win. This file only records the layout found when it was planned.
+    lines = [
+        "-- The layout found when the bootstrap planned this host. The monitor panel",
+        "-- in the top bar saves its own choices per monitor, and those win.",
+    ]
     for name, mode, position, scale in entries:
-        value = "omarchy_monitor_scale" if single else f"{scale:g}"
-        lines.append(f'hl.monitor({{ output = "{name}", mode = "{mode}", position = "{position}", scale = {value} }})')
+        lines.append(f'hl.monitor({{ output = "{name}", mode = "{mode}", position = "{position}", scale = {scale:g} }})')
     return "\n".join(lines) + "\n"
 
 
