@@ -294,7 +294,7 @@ Default applications:
 
 - Browsers: Google Chrome and Chromium.
 - Editors: Visual Studio Code, Neovim, Cursor, and T3 Code.
-- Communication: Caprine, Signal, and Vesktop.
+- Communication: Signal and Vesktop.
 - Media: Spotify.
 - Notes and documents: Obsidian and Typora.
 - Gaming: Steam.

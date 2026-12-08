@@ -1,7 +1,7 @@
 [Unit]
 Description=Launch T3 Code after graphical session is ready
 After=graphical-session.target wayland-session-waitenv.service wait-system-running.service
-Wants=launch-caprine.service
+Wants=launch-messenger.service
 PartOf=graphical-session.target
 
 [Service]

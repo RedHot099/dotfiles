@@ -32,7 +32,7 @@ def plan_desktop(
 ) -> DesktopPlan:
     workspace = repository.workflow(WorkflowId.DESKTOP).workspace
     if "session-autostart" in request.features:
-        required = {"google-chrome", "chromium", "caprine", "t3-code"}
+        required = {"google-chrome", "chromium", "t3-code"}
         missing = required - set(evidence.selected)
         if missing:
             raise CatalogError("NEEDS PACKAGES: " + ", ".join(sorted(missing)))

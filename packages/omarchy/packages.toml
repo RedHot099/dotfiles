@@ -230,13 +230,6 @@ url = "https://aur.archlinux.org/aws-cli-bin.git"
 revision = "15879dbdd4f410fe7eee8c766dca24def9445da8"
 
 [[bindings]]
-requirement = "caprine"
-provider = "aur"
-package = "caprine"
-url = "https://aur.archlinux.org/caprine.git"
-revision = "5c0cea60e46ecaa489b2fbd58fdfe55709b61532"
-
-[[bindings]]
 requirement = "coolercontrol-bin"
 provider = "aur"
 package = "coolercontrol-bin"
