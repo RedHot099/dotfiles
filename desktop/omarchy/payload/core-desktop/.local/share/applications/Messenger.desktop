@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Messenger
+Comment=Messenger
+Exec=omarchy-launch-webapp "https://www.facebook.com/messages/"
+Terminal=false
+Type=Application
+Icon=messenger
+StartupNotify=true
+StartupWMClass=chrome-www.facebook.com__messages_-Default

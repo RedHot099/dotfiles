@@ -18,6 +18,7 @@ end
 local chrome = open_session_app("1", home .. "/.local/bin/start-session-chrome")
 local youtube = open_session_app(workspaces.youtube, home .. "/.local/bin/start-session-youtube")
 local whatsapp = open_session_app("4", "omarchy-launch-or-focus-webapp WhatsApp \"https://web.whatsapp.com/\"")
+local messenger = open_session_app("4", home .. "/.local/bin/start-session-messenger")
 local snooze = "omarchy-shell notifications snoozeGoogleCalendar"
 
 -- Applications.
@@ -32,7 +33,8 @@ replace("SUPER + SHIFT + O", "Obsidian", "Obsidian", "omarchy-launch-or-focus ^o
 replace("SUPER + A", "Select all", "Claude", "omarchy-launch-or-focus com.anthropic.Claude \"uwsm-app -- claude-desktop\"")
 replace("SUPER + SHIFT + A", "ChatGPT", "ChatGPT", "omarchy-launch-or-focus ^chatgpt$ \"uwsm-app -- chatgpt\"")
 add("SUPER + ALT + A", "Agent", "omarchy agent --pick")
-replace("SUPER + SHIFT + G", "Signal", "Messenger", open_session_app("4", home .. "/.local/bin/start-session-messenger"))
+replace("SUPER + SHIFT + G", "Signal", "Messenger", messenger)
+add("SUPER + CTRL + G", "Messenger", messenger)
 replace("SUPER + SHIFT + ALT + G", "WhatsApp", "WhatsApp", whatsapp)
 replace("SUPER + SHIFT + CTRL + G", "Google Messages", "WhatsApp", whatsapp)
 
